@@ -1,0 +1,33 @@
+{
+  "name": "fractionalai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:visual": "playwright test --grep \"visual regression\"",
+    "test:typography": "playwright test --grep \"typography\"",
+    "test:semantic": "playwright test --grep \"semantic structure\"",
+    "test:buttons": "playwright test --grep \"buttons and components\"",
+    "test:layout": "playwright test --grep \"layout and spacing\"",
+    "test:header": "playwright test --grep \"Header\"",
+    "test:footer": "playwright test --grep \"Footer\"",
+    "test:hero": "playwright test --grep \"Hero\"",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report reports/playwright-html",
+    "fetch-figma": "ts-node tests/scripts/fetch-figma-tokens.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.1",
+    "pixelmatch": "^7.2.0",
+    "playwright": "^1.61.1",
+    "pngjs": "^7.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
+  }
+}

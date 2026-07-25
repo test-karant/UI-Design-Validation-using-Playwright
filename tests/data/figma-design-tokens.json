@@ -1,0 +1,7 @@
+{
+  "_note": "This file is populated by running: npx.cmd ts-node tests/scripts/fetch-figma-tokens.ts",
+  "fetchedAt": "",
+  "fileKey": "JHx2EM4RWOzKBlexFxA9Xe",
+  "typography": [],
+  "colors": []
+}
