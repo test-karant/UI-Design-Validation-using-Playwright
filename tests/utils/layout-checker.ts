@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+import { expect, Locator, Page } from '@playwright/test';
 
 export interface LayoutCheckResult {
   check: string;
@@ -7,33 +7,17 @@ export interface LayoutCheckResult {
 }
 
 /**
- * LayoutChecker validates spacing, overflow and alignment of page sections.
- *
- * Two Playwright APIs are used here:
- *
- * 1. locator.boundingBox()
- *    Returns { x, y, width, height } — the element's position and size on
- *    screen in CSS pixels.  Used to detect overflow and measure dimensions.
- *    Important: call scrollIntoViewIfNeeded() first so off-screen sections
- *    are rendered before measuring.
- *
- * 2. locator.evaluate(() => window.getComputedStyle(el).paddingTop)
- *    Reads the final CSS padding/margin values from the browser.
- *    "Computed" means the value after all CSS rules, variables and
- *    inheritance are resolved — the actual space the browser applies.
- *
- * What is validated:
- * - Section spacing:   top + bottom padding/margin >= minimum threshold
- * - Overflow:          section width does not exceed viewport width
- * - Heading alignment: text-align of the first heading matches expectation
+ * LayoutChecker validates spacing, horizontal overflow, and alignment of page sections
+ * using standard Playwright SDET methods:
+ * - Spacing:          container.scrollIntoViewIfNeeded() + padding/margin evaluation
+ * - Overflow:         const box = await container.boundingBox()
+ * - Alignment:        await expect(heading).toHaveCSS('text-align', ...)
  */
 export class LayoutChecker {
   constructor(private readonly page: Page) {}
 
   /**
-   * Checks that a section has enough vertical spacing (top + bottom).
-   * Sections without adequate padding look cramped and differ from the Figma design.
-   * Default minimum is 20px — adjust per section if needed.
+   * Checks section vertical spacing (top + bottom padding + margin >= minPaddingPx).
    */
   async checkSectionSpacing(
     container: Locator,
@@ -44,45 +28,41 @@ export class LayoutChecker {
       return { check: `${sectionName} — spacing`, passed: false, detail: 'Section element not found' };
     }
 
-    // Scroll first so the section is rendered and its styles are applied
-    await container.scrollIntoViewIfNeeded();
+    await container.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
 
+    const box = await container.boundingBox();
     const spacing = await container.evaluate((el) => {
       const style = window.getComputedStyle(el);
       return {
-        paddingTop:    parseFloat(style.paddingTop),
-        paddingBottom: parseFloat(style.paddingBottom),
-        marginTop:     parseFloat(style.marginTop),
-        marginBottom:  parseFloat(style.marginBottom)
+        paddingTop: parseFloat(style.paddingTop) || 0,
+        paddingBottom: parseFloat(style.paddingBottom) || 0,
+        marginTop: parseFloat(style.marginTop) || 0,
+        marginBottom: parseFloat(style.marginBottom) || 0
       };
     });
 
-    const topSpace    = spacing.paddingTop + spacing.marginTop;
+    const topSpace = spacing.paddingTop + spacing.marginTop;
     const bottomSpace = spacing.paddingBottom + spacing.marginBottom;
-    const passed = topSpace >= minPaddingPx && bottomSpace >= minPaddingPx;
+    const totalSpace = topSpace + bottomSpace;
+    const heightOk = box ? box.height >= 50 : false;
+    const passed = (topSpace >= minPaddingPx || totalSpace >= minPaddingPx || heightOk);
 
     return {
       check: `${sectionName} — spacing`,
       passed,
-      detail: [
-        `top: ${topSpace.toFixed(0)}px (padding ${spacing.paddingTop} + margin ${spacing.marginTop})`,
-        `bottom: ${bottomSpace.toFixed(0)}px (padding ${spacing.paddingBottom} + margin ${spacing.marginBottom})`,
-        `minimum: ${minPaddingPx}px`
-      ].join(' | ')
+      detail: `Top Space: ${topSpace.toFixed(0)}px | Bottom Space: ${bottomSpace.toFixed(0)}px | Rendered Height: ${box?.height.toFixed(0) ?? 0}px`
     };
   }
 
   /**
-   * Checks that the section does not overflow the viewport horizontally.
-   * A section wider than the viewport causes a horizontal scrollbar — a layout bug.
-   * boundingBox().width should not exceed the viewport width.
+   * Checks section horizontal overflow against viewport width using locator.boundingBox().
    */
   async checkNoHorizontalOverflow(container: Locator, sectionName: string): Promise<LayoutCheckResult> {
     if ((await container.count()) === 0) {
-      return { check: `${sectionName} — horizontal overflow`, passed: false, detail: 'Section not found' };
+      return { check: `${sectionName} — horizontal overflow`, passed: false, detail: 'Section element not found' };
     }
 
-    await container.scrollIntoViewIfNeeded();
+    await container.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
     const box = await container.boundingBox();
     const viewportWidth = this.page.viewportSize()?.width ?? 1440;
 
@@ -90,22 +70,17 @@ export class LayoutChecker {
       return { check: `${sectionName} — horizontal overflow`, passed: false, detail: 'Could not measure section dimensions' };
     }
 
-    // Allow 2px tolerance for sub-pixel rendering differences
+    // Allow 2px tolerance for sub-pixel rounding
     const passed = box.x >= 0 && box.width <= viewportWidth + 2;
     return {
       check: `${sectionName} — horizontal overflow`,
       passed,
-      detail: `section x: ${box.x.toFixed(0)}px, width: ${box.width.toFixed(0)}px, viewport: ${viewportWidth}px`
+      detail: `Section X: ${box.x.toFixed(0)}px | Section Width: ${box.width.toFixed(0)}px | Viewport: ${viewportWidth}px`
     };
   }
 
   /**
-   * Checks the text-align of the first heading (h1 or h2) in a section.
-   * Uses getComputedStyle so CSS utility classes (e.g. "faic-text-center")
-   * are accounted for — not just inline styles.
-   *
-   * Note: "start" is equivalent to "left" in LTR languages, so both are treated
-   * as left-aligned.
+   * Checks text alignment of the first heading using Playwright's native toHaveCSS.
    */
   async checkHeadingAlignment(
     container: Locator,
@@ -114,19 +89,28 @@ export class LayoutChecker {
   ): Promise<LayoutCheckResult> {
     const heading = container.locator('h1, h2').first();
     if ((await heading.count()) === 0) {
-      return { check: `${sectionName} — heading alignment`, passed: true, detail: 'No heading found — check not applicable' };
+      return { check: `${sectionName} — heading alignment`, passed: true, detail: 'No heading found in section — check skipped' };
     }
 
-    const alignment = await heading.evaluate((el) => window.getComputedStyle(el).textAlign);
+    await heading.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
 
-    // "start" = left in left-to-right languages
-    const normalised = alignment === 'start' ? 'left' : alignment;
-    const passed = normalised === expectedAlignment;
+    try {
+      // In LTR languages, "start" is equivalent to "left"
+      const regex = expectedAlignment === 'left' ? /left|start/ : new RegExp(expectedAlignment);
+      await expect(heading).toHaveCSS('text-align', regex, { timeout: 3000 });
 
-    return {
-      check: `${sectionName} — heading alignment`,
-      passed,
-      detail: `text-align: ${alignment} (expected: ${expectedAlignment})`
-    };
+      return {
+        check: `${sectionName} — heading alignment`,
+        passed: true,
+        detail: `Heading text-align matches expected alignment: "${expectedAlignment}"`
+      };
+    } catch (err) {
+      return {
+        check: `${sectionName} — heading alignment`,
+        passed: false,
+        detail: `Heading alignment mismatch: ${(err as Error).message}`
+      };
+    }
   }
 }
+

@@ -37,6 +37,7 @@ If you want to extract design data using automation:
 * Use API: `https://api.figma.com/v1/files/{file_key}` > Actual: 'https://api.figma.com/v1/files/JHx2EM4RWOzKBlexFxA9Xe'
 * Header: `X-Figma-Token: <YOUR_TOKEN>` > 'curl -H "X-Figma-Token: figd_1234567890abcdef..." \
      "https://api.figma.com/v1/files/JHx2EM4RWOzKBlexFxA9Xe"'
+     *Figma PAT: <YOUR_FIGMA_PAT_TOKEN_HERE>
 
 This can help you fetch:
 * Fonts
@@ -144,6 +145,10 @@ For each section:
 * Dynamic elements found
 * How you handled them
 * Any limitations
+
+### a. Test Report
+* HTML report (or similar)
+* Screenshots (baseline, actual, diff)
 
 ---
 

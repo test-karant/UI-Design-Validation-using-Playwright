@@ -1,0 +1,119 @@
+[
+  {
+    "section": "Header",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.8523111227403556,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "Footer",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.9135416666666667,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "Frequently Asked Questions",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.19300236022039943,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "The Benefits of hiring from Fractional AI Consultant",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.9463051157185349,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "At Fractional AI Consultant, we make hiring AI consultants accessible and affordable",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.9631875792944614,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "What Agencies Do with AI Consultants After Hiring Them",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.4409426191362621,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "How Your AI Consultant Help Your Business Thrive",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.11521083083583084,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "Cost Comparison: Fractional Specialist vs. In-House Hire",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.15777021100964764,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "CTA",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.4579403540797404,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "Hero",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.11115380322433471,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "Why Choose a Fractional AI Consultant?",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.5049270788760519,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "What to Expect When You Work with Us",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.7664283529591681,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  },
+  {
+    "section": "Why hire from Fractional AI Consultant?",
+    "visual": {
+      "isMatch": false,
+      "diffPercent": 0.22815423915836572,
+      "note": "Visual differences detected"
+    },
+    "layoutChecks": []
+  }
+]

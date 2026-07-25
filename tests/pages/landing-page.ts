@@ -19,7 +19,7 @@ export interface SectionDefinition {
 }
 
 export class LandingPage {
-  constructor(private readonly page: Page) {}
+  constructor(private readonly page: Page) { }
 
   async gotoHomepage(): Promise<void> {
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -70,7 +70,7 @@ export class LandingPage {
       {
         name: 'The Benefits of hiring from Fractional AI Consultant',
         baselineKey: 'The Benefits of hiring from Fractional AI Consultant',
-        locator: p.locator('section[id="benefits-hiring"]') // <section id="benefits-hiring" class="benefits-hiring">
+        locator: p.locator('section.benefits-hiring, section[id*="benefit"], section#benefits-hiring')
       },
       {
         name: 'Cost Comparison: Fractional Specialist vs. In-House Hire',

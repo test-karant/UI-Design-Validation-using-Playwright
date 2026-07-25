@@ -1,9 +1,10 @@
-import { Locator, Page } from '@playwright/test';
+import { expect, Locator, Page } from '@playwright/test';
 import { access, copyFile, mkdir, readFile, writeFile } from 'fs/promises';
 import { constants } from 'fs';
 import path from 'path';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
+import { SectionDefinition } from '../pages/landing-page';
 
 export interface VisualValidationResult {
   name: string;
@@ -16,7 +17,7 @@ export interface VisualValidationResult {
 }
 
 export class VisualComparator {
-  constructor(private readonly page: Page) {}
+  constructor(private readonly page: Page) { }
 
   private getScreenshotRoot(): string {
     return path.resolve(__dirname, '..', '..', 'screenshots');
@@ -36,22 +37,73 @@ export class VisualComparator {
   }
 
   /**
-   * Nearest-neighbour resize of a PNG to targetWidth × targetHeight.
-   * Used to normalise the actual screenshot dimensions to match the Figma
-   * baseline before running pixelmatch — the baseline is never modified.
+   * Standard SDET method for element-level visual validation.
+   * Compares a specific locator screenshot against Playwright's visual snapshot baseline.
+   *
+   * @param locator Playwright locator for the specific element to validate
+   * @param snapshotName Unique snapshot filename (e.g. 'hero-cta-button.png')
+   * @param options Playwright screenshot comparison options
    */
-  private resizePng(src: PNG, targetWidth: number, targetHeight: number): PNG {
-    const dst = new PNG({ width: targetWidth, height: targetHeight });
-    const xRatio = src.width / targetWidth;
-    const yRatio = src.height / targetHeight;
+  async expectElementScreenshot(
+    locator: Locator,
+    snapshotName: string,
+    options?: Parameters<ReturnType<typeof expect<Locator>>['toHaveScreenshot']>[1]
+  ): Promise<void> {
+    await locator.scrollIntoViewIfNeeded();
+    await expect(locator).toHaveScreenshot(snapshotName, {
+      maxDiffPixelRatio: 0.05,
+      ...options
+    });
+  }
 
-    for (let y = 0; y < targetHeight; y++) {
-      for (let x = 0; x < targetWidth; x++) {
-        const srcX = Math.min(Math.floor(x * xRatio), src.width - 1);
-        const srcY = Math.min(Math.floor(y * yRatio), src.height - 1);
+  /**
+   * Standard SDET method for full page visual validation.
+   * Compares full page screenshot against Playwright's visual snapshot baseline.
+   *
+   * @param snapshotName Unique snapshot filename (e.g. 'full-landing-page.png')
+   * @param options Playwright screenshot comparison options
+   */
+  async expectPageScreenshot(
+    snapshotName: string,
+    options?: Parameters<ReturnType<typeof expect<Page>>['toHaveScreenshot']>[1]
+  ): Promise<void> {
+    await expect(this.page).toHaveScreenshot(snapshotName, {
+      maxDiffPixelRatio: 0.05,
+      fullPage: true,
+      ...options
+    });
+  }
+
+  /**
+   * Normalises a PNG to targetWidth × targetHeight preserving aspect ratio (Aspect-Fit).
+   * Pads letterbox margins instead of non-proportional stretching.
+   */
+  private normalizePngDimensions(src: PNG, targetWidth: number, targetHeight: number): PNG {
+    const dst = new PNG({ width: targetWidth, height: targetHeight });
+
+    // Fill background with white
+    for (let i = 0; i < dst.data.length; i += 4) {
+      dst.data[i] = 255;
+      dst.data[i + 1] = 255;
+      dst.data[i + 2] = 255;
+      dst.data[i + 3] = 255;
+    }
+
+    const scale = Math.min(targetWidth / src.width, targetHeight / src.height);
+    const scaledW = Math.round(src.width * scale);
+    const scaledH = Math.round(src.height * scale);
+
+    const offsetX = Math.floor((targetWidth - scaledW) / 2);
+    const offsetY = Math.floor((targetHeight - scaledH) / 2);
+
+    for (let y = 0; y < scaledH; y++) {
+      for (let x = 0; x < scaledW; x++) {
+        const srcX = Math.min(Math.floor(x / scale), src.width - 1);
+        const srcY = Math.min(Math.floor(y / scale), src.height - 1);
         const srcIdx = (srcY * src.width + srcX) * 4;
-        const dstIdx = (y * targetWidth + x) * 4;
-        dst.data[dstIdx]     = src.data[srcIdx];
+        const dstIdx = ((y + offsetY) * targetWidth + (x + offsetX)) * 4;
+
+        dst.data[dstIdx] = src.data[srcIdx];
         dst.data[dstIdx + 1] = src.data[srcIdx + 1];
         dst.data[dstIdx + 2] = src.data[srcIdx + 2];
         dst.data[dstIdx + 3] = src.data[srcIdx + 3];
@@ -61,6 +113,8 @@ export class VisualComparator {
   }
 
   /**
+   * Section-wise visual comparator against Figma baseline images.
+   *
    * @param name           Human-readable section name used in reports and actual/diff filenames.
    * @param locator        Playwright locator for the section element.
    * @param baselineKey    Optional filename (without .png) to look up in screenshots/baseline/.
@@ -79,12 +133,29 @@ export class VisualComparator {
     await this.ensureDirectory(actualDir);
     await this.ensureDirectory(diffDir);
 
-    // Baseline uses the exact Figma export filename; actual/diff use the sanitised name.
+    // Baseline uses the exact Figma export filename; actual/diff use the sanitised baseline key.
     const resolvedBaselineKey = baselineKey ?? name;
-    const safeName = name.replace(/[<>:"/\\|?*]/g, '_').trim();
+    const safeName = resolvedBaselineKey.replace(/[<>:"/\\|?*]/g, '_').trim();
     const baselinePath = path.join(baselineDir, `${resolvedBaselineKey}.png`);
     const actualPath = path.join(actualDir, `${safeName}.png`);
     const diffPath = path.join(diffDir, `${safeName}.png`);
+
+    let targetWidth = 1440;
+    let targetHeight = 0;
+    if (await this.fileExists(baselinePath)) {
+      try {
+        const bBuf = await readFile(baselinePath);
+        const bPng = PNG.sync.read(bBuf);
+        targetWidth = bPng.width;
+        targetHeight = bPng.height;
+      } catch { }
+    }
+
+    // Match browser viewport width to baseline Figma export frame width (e.g. 1920px or 1440px)
+    const currentViewport = this.page.viewportSize();
+    if (targetWidth > 0 && currentViewport && currentViewport.width !== targetWidth) {
+      await this.page.setViewportSize({ width: targetWidth, height: currentViewport.height }).catch(() => { });
+    }
 
     const sectionCount = await locator.count();
     const targetLocator = sectionCount > 0 ? locator : this.page.locator('body');
@@ -92,41 +163,20 @@ export class VisualComparator {
     // Scroll the section into view so off-screen / lazy-rendered content is fully painted.
     await targetLocator.scrollIntoViewIfNeeded();
     await this.page.waitForTimeout(300); // brief pause for scroll-triggered renders
-
-    // Use page.screenshot with a clip region instead of locator.screenshot().
-    //
-    // Why: locator.screenshot() crops to the element's bounding box, which may
-    // differ in width from the Figma export (scrollbar, sub-pixel rounding).
-    // page.screenshot({ clip }) always starts at x=0 and uses the full viewport
-    // width — matching the Figma canvas width of 1440px exactly.
-    //
-    // The clip y and height come from boundingBox() so we still capture only
-    // the section, not the entire page.
-    const box = await targetLocator.boundingBox();
-
-    if (box) {
-      // captureFromTop: start at y=0 so the screenshot includes everything from
-      // the top of the page down to the bottom of this section.
-      // This is needed when the Figma export bakes the header into the section
-      // image (e.g. Hero), so the actual must also include the header pixels.
-      //
-      // Normal case (captureFromTop: false): start at box.y so only this
-      // section is captured, without anything above it.
-      const clipY      = captureFromTop ? 0 : box.y;
-      const clipHeight = captureFromTop ? box.y + box.height : box.height;
-
+    // Special handling for Header: crop top region from page/Hero to match Figma export frame (e.g. 61px height)
+    if (name === 'Header') {
       await this.page.screenshot({
         path: actualPath,
         clip: {
           x: 0,
-          y: clipY,
-          width: this.page.viewportSize()?.width ?? box.width,
-          height: clipHeight
+          y: 0,
+          width: this.page.viewportSize()?.width ?? targetWidth,
+          height: targetHeight > 0 ? targetHeight : 61
         }
       });
     } else {
-      // Fallback: if bounding box is unavailable, capture the full viewport.
-      await this.page.screenshot({ path: actualPath });
+      // Standard SDET locator screenshot: captures ONLY the section element itself cleanly
+      await targetLocator.screenshot({ path: actualPath });
     }
 
     const actualFileReadable = await this.fileExists(actualPath);
@@ -167,9 +217,9 @@ export class VisualComparator {
 
     if (dimensionMismatch) {
       console.log(
-        `  [resize] ${name}: actual ${actualPng.width}×${actualPng.height} → baseline ${baselinePng.width}×${baselinePng.height}`
+        `  [aspect-fit] ${name}: actual ${actualPng.width}×${actualPng.height} → baseline ${baselinePng.width}×${baselinePng.height}`
       );
-      actualPng = this.resizePng(actualPng, baselinePng.width, baselinePng.height);
+      actualPng = this.normalizePngDimensions(actualPng, baselinePng.width, baselinePng.height);
     }
 
     const diffPng = new PNG({ width: baselinePng.width, height: baselinePng.height });
@@ -195,4 +245,17 @@ export class VisualComparator {
       note: diffPercent <= 0.01 ? 'No meaningful visual drift detected' : 'Visual differences detected'
     };
   }
+
+  /**
+   * Helper method to capture and compare a section object directly.
+   */
+  async compareSection(section: SectionDefinition): Promise<VisualValidationResult> {
+    return this.captureSection(
+      section.name,
+      section.locator,
+      section.baselineKey,
+      section.captureFromTop
+    );
+  }
 }
+

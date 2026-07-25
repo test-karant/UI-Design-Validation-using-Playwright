@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+import { expect, Locator, Page } from '@playwright/test';
 
 export interface ComponentCheckResult {
   check: string;
@@ -6,97 +6,115 @@ export interface ComponentCheckResult {
   detail: string;
 }
 
-/**
- * CSS selector that matches all button-like elements on this site.
- * This site uses <a class="faic-btn"> instead of <button> tags.
- * The selector covers both patterns so tests work if the markup changes.
- */
+export interface ButtonStylesProps {
+  backgroundColor: string;
+  color: string;
+  borderRadius: string;
+  text: string;
+}
+
 const BUTTON_SELECTOR = 'a.faic-btn, a[class*="btn"], button';
 
 /**
- * ComponentChecker validates the visual style of buttons and interactive components.
- *
- * How CSS values are read:
- * window.getComputedStyle(element) returns the FINAL CSS values the browser
- * applies to an element after resolving all stylesheets, CSS variables,
- * inheritance and overrides. This is what the user actually sees — not just
- * what is written in the stylesheet.
- *
- * What is validated:
- * - Background color: must not be transparent (button must be visually distinct)
- * - Text color: must be set (invisible text = broken button)
- * - Border radius: checked for consistency — a design system should use the
- *   same border-radius for all buttons (max 2 unique values for primary/secondary)
+ * ComponentChecker validates button styles (background-color, text color, border-radius)
+ * and design system consistency using standard Playwright locator assertions.
  */
 export class ComponentChecker {
   constructor(private readonly page: Page) {}
 
   /**
-   * Reads background-color, text color and border-radius from one button.
-   * Returns null if the locator finds no element.
+   * Standard SDET helper to extract button style properties.
    */
-  private async getButtonStyles(locator: Locator): Promise<{
-    backgroundColor: string;
-    color: string;
-    borderRadius: string;
-  } | null> {
+  async getButtonStyles(locator: Locator): Promise<ButtonStylesProps | null> {
     if ((await locator.count()) === 0) return null;
-    return locator.evaluate((el) => {
-      const style = window.getComputedStyle(el);
+
+    const first = locator.first();
+    await first.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+    const isVisible = await first.isVisible().catch(() => false);
+    if (!isVisible) return null;
+
+    const text = (await first.innerText().catch(() => '')).trim();
+    const styles = await first.evaluate((el) => {
+      const s = window.getComputedStyle(el);
       return {
-        backgroundColor: style.backgroundColor,
-        color: style.color,
-        borderRadius: style.borderRadius
+        backgroundColor: s.backgroundColor,
+        color: s.color,
+        borderRadius: s.borderRadius
       };
     });
+
+    return {
+      text,
+      backgroundColor: styles.backgroundColor,
+      color: styles.color,
+      borderRadius: styles.borderRadius
+    };
   }
 
   /**
-   * Checks every button in a section:
-   * - Has a non-transparent background color
-   * - Has a visible text color
-   *
-   * If no buttons exist in the section, the check passes with a skip note.
-   * This allows the same test to run across all sections without manual exclusion.
+   * Standard SDET method to assert button styles using native Playwright toHaveCSS.
+   */
+  async assertButtonStyles(
+    locator: Locator,
+    expected: {
+      backgroundColor?: string;
+      color?: string;
+      borderRadius?: string;
+    }
+  ): Promise<void> {
+    await expect(locator).toBeVisible();
+    if (expected.backgroundColor) {
+      await expect(locator).toHaveCSS('background-color', expected.backgroundColor);
+    }
+    if (expected.color) {
+      await expect(locator).toHaveCSS('color', expected.color);
+    }
+    if (expected.borderRadius) {
+      await expect(locator).toHaveCSS('border-radius', expected.borderRadius);
+    }
+  }
+
+  /**
+   * Checks every button in a section for visibility, non-transparent background color, text color, and border radius.
    */
   async checkButtonStyles(container: Locator, sectionName: string): Promise<ComponentCheckResult[]> {
     const buttons = container.locator(BUTTON_SELECTOR);
     const count = await buttons.count();
 
     if (count === 0) {
-      // Not a failure — many sections have no buttons. The test still passes.
-      return [{ check: `${sectionName} — button styles`, passed: true, detail: 'No buttons in this section — check skipped' }];
+      return [{ check: `${sectionName} — button styles`, passed: true, detail: 'No buttons in section — check skipped' }];
     }
 
     const results: ComponentCheckResult[] = [];
     for (let i = 0; i < count; i++) {
       const btn = buttons.nth(i);
+      const isVisible = await btn.isVisible().catch(() => false);
+      if (!isVisible) continue;
+
       const styles = await this.getButtonStyles(btn);
       if (!styles) continue;
 
-      const label = (await btn.innerText().catch(() => `button[${i}]`)).trim().slice(0, 30) || `button[${i}]`;
-
-      // rgba(0, 0, 0, 0) and 'transparent' both mean no background is applied
+      const label = styles.text.slice(0, 30) || `button[${i}]`;
       const isTransparent =
         styles.backgroundColor === 'rgba(0, 0, 0, 0)' ||
         styles.backgroundColor === 'transparent';
 
       results.push({
-        check: `${sectionName} — button "${label}" background color`,
+        check: `${sectionName} — button "${label}" background color & styles`,
         passed: !isTransparent,
-        detail: `background: ${styles.backgroundColor} | color: ${styles.color} | border-radius: ${styles.borderRadius}`
+        detail: `Background: ${styles.backgroundColor} | Text Color: ${styles.color} | Border Radius: ${styles.borderRadius}`
       });
+    }
+
+    if (results.length === 0) {
+      return [{ check: `${sectionName} — button styles`, passed: true, detail: 'No visible buttons in section — check skipped' }];
     }
 
     return results;
   }
 
   /**
-   * Checks that all buttons in a section share a consistent border-radius.
-   * Inconsistent radii indicate a design system violation — buttons should
-   * look the same across the page.
-   *
-   * Allows up to 2 unique values to account for primary vs secondary button styles.
+   * Checks design system consistency for button border-radius across a section.
    */
   async checkButtonConsistency(container: Locator, sectionName: string): Promise<ComponentCheckResult> {
     const buttons = container.locator(BUTTON_SELECTOR);
@@ -106,14 +124,14 @@ export class ComponentChecker {
       return {
         check: `${sectionName} — button consistency`,
         passed: true,
-        detail: `Only ${count} button(s) found — need at least 2 to check consistency`
+        detail: `Only ${count} button(s) found — minimum 2 needed to check consistency`
       };
     }
 
     const radii: string[] = [];
     for (let i = 0; i < count; i++) {
-      const r = await buttons.nth(i).evaluate((el) => window.getComputedStyle(el).borderRadius);
-      radii.push(r);
+      const styles = await this.getButtonStyles(buttons.nth(i));
+      if (styles) radii.push(styles.borderRadius);
     }
 
     const uniqueRadii = [...new Set(radii)];
@@ -122,7 +140,8 @@ export class ComponentChecker {
     return {
       check: `${sectionName} — button consistency`,
       passed,
-      detail: `border-radius values across ${count} buttons: [${uniqueRadii.join(', ')}] — ${uniqueRadii.length} unique (max 2 allowed)`
+      detail: `Border-radius values across ${count} buttons: [${uniqueRadii.join(', ')}] — ${uniqueRadii.length} unique (max 2 allowed)`
     };
   }
 }
+

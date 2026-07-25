@@ -1,7 +1,1835 @@
 {
-  "_note": "This file is populated by running: npx.cmd ts-node tests/scripts/fetch-figma-tokens.ts",
-  "fetchedAt": "",
+  "fetchedAt": "2026-07-25T12:05:51.990Z",
   "fileKey": "JHx2EM4RWOzKBlexFxA9Xe",
-  "typography": [],
-  "colors": []
+  "typography": [
+    {
+      "name": "AI Consultant",
+      "fontFamily": "Outfit",
+      "fontSize": 26.871816635131836,
+      "fontWeight": 700,
+      "lineHeight": "33.858489990234375px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Fractional",
+      "fontFamily": "Outfit",
+      "fontSize": 26.871816635131836,
+      "fontWeight": 400,
+      "lineHeight": "33.858489990234375px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Get Started",
+      "fontFamily": "DM Sans",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Hire A Fractional AI Adoption Specialist for Your Business",
+      "fontFamily": "Mona Sans",
+      "fontSize": 68,
+      "fontWeight": 700,
+      "lineHeight": "78px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Discover the smarter way to integrate AI into your operations— hiring a Fractional AI Adoption Specialist gives you the expertise you need without the overhead of a full-time hire.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 600,
+      "lineHeight": "30px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Get Started",
+      "fontFamily": "DM Sans",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "H2 Why Choose a Fractional AI Consultant?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Artificial Intelligence is essential in today’s business landscape, but the journey to implementation often comes with hurdles:",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "We make AI integration accessible by helping you find the best remote AI Consultant pre-vetted, enabling you to unlock its full potential without the financial strain.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Prohibitive Costs",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Building an in-house team means hefty salaries, benefits, and training expenses.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Specialized Expertise",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "The complexity of AI can be daunting without seasoned professionals.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Missed Growth Opportunities",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Falling behind competitors leveraging AI for innovation can impact your bottom line.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "How Your AI Consultant Help Your Business Thrive",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "When you hire through our agency, you gain access to specialists who:",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Evaluate Opportunities",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Conduct comprehensive analyses to identify where AI can deliver the most value.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Develop Custom Strategies",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Create actionable plans tailored to your unique objectives.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Implement AI Systems",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Oversee integration of AI tools to enhance operational workflows.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Automate Processes",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Streamline repetitive tasks, boosting efficiency across teams.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Train Your Team",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Equip your workforce with the knowledge to leverage AI effectively.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "AI Consultant",
+      "fontFamily": "Mona Sans",
+      "fontSize": 22,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Business Growth",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "lineHeight": "24px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "The Benefits of hiring from Fractional AI Consultant",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Affordable Expertise",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Access world-class AI consultants starting at $3,199/month for part time or $5,999/month for full time resource. Compared to the average $150,000 annual salary of a full-time hire, this model offers unparalleled savings without compromising quality.",
+      "fontFamily": "Outfit",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Simplified Hiring Process",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "We eliminate the hassle of recruitment, offering ready-to-go specialists who understand the demands of your industry.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Seamless Integration",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Our consultants work as part of your team, providing insights and solutions that align with your business goals. No onboarding delays or training requirements—just immediate value.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Scalable Solutions",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Whether you’re a startup or scaling enterprise, our services adapt to your needs, growing with your business.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Cost Comparison: Fractional Specialist vs. In-House Hire",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Fractional Specialist",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "In-House Hire",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Part time talent",
+      "fontFamily": "Mona Sans",
+      "fontSize": 22,
+      "fontWeight": 600,
+      "lineHeight": "24px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "$3,199",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#35c596"
+    },
+    {
+      "name": "/month",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Starting at",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Full time talent",
+      "fontFamily": "Mona Sans",
+      "fontSize": 22,
+      "fontWeight": 600,
+      "lineHeight": "24px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "$5,999",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#35c596"
+    },
+    {
+      "name": "/month",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Starting at",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "$150,000",
+      "fontFamily": "Mona Sans",
+      "fontSize": 44,
+      "fontWeight": 700,
+      "lineHeight": "62.03999710083008px",
+      "color": "#35c596"
+    },
+    {
+      "name": "/year",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Average Salary",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Onboarding",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Training Costs",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Savings: Up to 70% in costs without compromising expertise or results.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "At Fractional AI Consultant, we make hiring AI consultants accessible and affordable:",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Gain access to seasoned AI professionals who integrate seamlessly with your team.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Expert AI Consultants",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Hire part-time AI consultants starting at just $3,199/month—a fraction of the cost of full-time hires.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Cost-Effective Plans",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "From readiness assessments to implementation and ongoing support, we cover all your AI needs.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Comprehensive Services",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Offer our AI expertise to your clients under your brand.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "White-Label Options",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Get Started",
+      "fontFamily": "DM Sans",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "What Agencies Do with AI Consultants After Hiring Them",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "AI Readiness Assessment",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "1-2",
+      "fontFamily": "Mona Sans",
+      "fontSize": 26,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#35c596"
+    },
+    {
+      "name": "Month",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Evaluate your current systems, processes, and data capabilities.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Identify strengths and areas for improvement, focusing on data maturity, technology infrastructure, and team skills.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "AI Implementation",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "5-6",
+      "fontFamily": "Mona Sans",
+      "fontSize": 26,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#35c596"
+    },
+    {
+      "name": "Month",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Systematically integrate AI tools into your operations with minimal disruption.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Optimize the performance of AI systems to align with business objectives.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Begin automating processes to enhance efficiency and free up resources.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Post-Integration Support",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "7",
+      "fontFamily": "Mona Sans",
+      "fontSize": 26,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#35c596"
+    },
+    {
+      "name": "Month",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Provide ongoing training and updates to keep your team ahead of the curve.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Introduce enhancements to AI tools as new advancements emerge, ensuring long-term adaptability and success.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "AI Strategy Development",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "3",
+      "fontFamily": "Mona Sans",
+      "fontSize": 26,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#35c596"
+    },
+    {
+      "name": "Month",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Develop a customized AI strategy based on the readiness assessment.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Outline governance, change management, and talent development plans to ensure a comprehensive approach.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "AI Education",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "4",
+      "fontFamily": "Mona Sans",
+      "fontSize": 26,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#35c596"
+    },
+    {
+      "name": "Month",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Deliver tailored training sessions to prepare your team for AI integration.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Build confidence and knowledge, ensuring your team is equipped to work with AI systems effectively.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Why hire from Fractional AI Consultant?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Expert Talent Pool",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "We source top-tier AI consultants from around the globe, ensuring your business receives unmatched expertise.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Transparent Pricing",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Our fixed-cost model keeps budgeting simple, with no hidden fees or unexpected charges.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Top remote talent, guaranteed",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s Lorem Ipsum has been the industry's standard.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "White-Label Opportunities",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Looking to offer AI services to your clients? Our consultants can operate under your brand, extending your service capabilities.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "What to Expect When You Work with Us",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Book a Call",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Share your AI goals with us by booking a call. Our team will connect with you to understand your specific AI business needs and objectives.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Step 1",
+      "fontFamily": "Mona Sans",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#35c596"
+    },
+    {
+      "name": "Step 2",
+      "fontFamily": "Mona Sans",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#35c596"
+    },
+    {
+      "name": "Step 3",
+      "fontFamily": "Mona Sans",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#35c596"
+    },
+    {
+      "name": "Step 4",
+      "fontFamily": "Mona Sans",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#35c596"
+    },
+    {
+      "name": "We Match the Perfect Talent",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Based on your business requirements, we match you with an ideal AI consultant who has relevant experience in your industry. Our team conducts thorough interviews and screenings to ensure the best fit.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Onboarding Call",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "We facilitate an onboarding call to introduce your new team member and assist with setting them up for a seamless transition into your team.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Ongoing Support",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "A dedicated account manager will regularly check in with you to ensure satisfaction with your new hire and address any evolving needs.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Help Your Business Thrive",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "82%",
+      "fontFamily": "Outfit",
+      "fontSize": 20,
+      "fontWeight": 600,
+      "lineHeight": "30px",
+      "color": "#9da9af"
+    },
+    {
+      "name": "AI Consultant",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Frequently Asked Questions",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "How quickly can we expect results after hiring an AI consultant?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "What industries do your AI consultants specialize in?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Can we adjust the scope of the consultant's work during the contract?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "How do you ensure the confidentiality of our business data?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Will an external consultant understand my business?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Does outsourcing mean sacrificing quality?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Is AI too complex for my business?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Do we retain ownership of the AI tools and strategies developed?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#35c596"
+    },
+    {
+      "name": "Yes, all tools, strategies, and implementations developed by our consultants are fully owned by your business. We ensure that you have complete control and access to the solutions provided.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Accessible",
+      "fontFamily": "Mona Sans",
+      "fontSize": 21.491086959838867,
+      "fontWeight": 700,
+      "lineHeight": "51.876556396484375px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Affordable",
+      "fontFamily": "Mona Sans",
+      "fontSize": 21.491086959838867,
+      "fontWeight": 700,
+      "lineHeight": "51.876556396484375px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "AI Consultant",
+      "fontFamily": "Mona Sans",
+      "fontSize": 21.491086959838867,
+      "fontWeight": 700,
+      "lineHeight": "32.06914520263672px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Ready to Get Started?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "This consultation is for businesses determined to integrate AI into their operations and ready to take action. To ensure success, we ask that you:",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Don’t let the complexity or costs of AI adoption hold you back. With our fixed monthly cost model, hiring an AI consultant has never been easier or more affordable.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Have clear AI goals and the willingness to adapt your processes and systems.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 600,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Be prepared to take actionable steps towards implementing AI solutions.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 600,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Embrace the changes necessary to make AI a part of your business strategy.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 600,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Hire an AI Consultant Today!",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Experience the benefits of cutting-edge AI without the overhead. Let’s transform your business together.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 20,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Get Started",
+      "fontFamily": "DM Sans",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Still exploring AI?",
+      "fontFamily": "Mona Sans",
+      "fontSize": 45,
+      "fontWeight": 700,
+      "lineHeight": "55px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "If you’re not yet ready to take the leap, we strongly recommend enrolling in our free course. It will provide you with the foundational knowledge needed to understand AI’s potential impact on your business. Once you’re equipped with this knowledge, you’ll be ready to move forward with confidence.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#ffffff"
+    },
+    {
+      "name": "Enroll Now",
+      "fontFamily": "DM Sans",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "lineHeight": "34px",
+      "color": "#35c596"
+    },
+    {
+      "name": "AI Consultant",
+      "fontFamily": "Mona Sans",
+      "fontSize": 26.871816635131836,
+      "fontWeight": 700,
+      "lineHeight": "37.889259338378906px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Fractional",
+      "fontFamily": "Mona Sans",
+      "fontSize": 26.871816635131836,
+      "fontWeight": 400,
+      "lineHeight": "37.889259338378906px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Copyright © 2025. Fractional AI Consultant All rights reserved.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Subscribe to Our Newsletter",
+      "fontFamily": "Mona Sans",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Get access to exclusive insights from our community of world-class founders and operators, delivered quarterly to your inbox.",
+      "fontFamily": "Mona Sans",
+      "fontSize": 14,
+      "fontWeight": 400,
+      "lineHeight": "20px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Email",
+      "fontFamily": "Mona Sans",
+      "fontSize": 18,
+      "fontWeight": 400,
+      "lineHeight": "30px",
+      "color": "#0c374a"
+    },
+    {
+      "name": "Subscribe",
+      "fontFamily": "DM Sans",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "lineHeight": "34px",
+      "color": "#0c374a"
+    }
+  ],
+  "colors": [
+    {
+      "name": "Landing Page-1",
+      "hex": "#ffffff",
+      "rgba": "rgba(255, 255, 255, 1.00)"
+    },
+    {
+      "name": "Rectangle 1",
+      "hex": "#0c374a",
+      "rgba": "rgba(12, 55, 74, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#207072",
+      "rgba": "rgba(32, 112, 114, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#0a2d3a",
+      "rgba": "rgba(10, 45, 58, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#092a35",
+      "rgba": "rgba(9, 42, 53, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#0a2c38",
+      "rgba": "rgba(10, 44, 56, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#35c596",
+      "rgba": "rgba(53, 197, 150, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#32b284",
+      "rgba": "rgba(50, 178, 132, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#59d8aa",
+      "rgba": "rgba(89, 216, 170, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#fcd1c5",
+      "rgba": "rgba(252, 209, 197, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e2b1a6",
+      "rgba": "rgba(226, 177, 166, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#1a1c1b",
+      "rgba": "rgba(26, 28, 27, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#000000",
+      "rgba": "rgba(0, 0, 0, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#f0f6ff",
+      "rgba": "rgba(240, 246, 255, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#c4ccd6",
+      "rgba": "rgba(196, 204, 214, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#174251",
+      "rgba": "rgba(23, 66, 81, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#722318",
+      "rgba": "rgba(114, 35, 24, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#453c9e",
+      "rgba": "rgba(69, 60, 158, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#160a5b",
+      "rgba": "rgba(22, 10, 91, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#24126a",
+      "rgba": "rgba(36, 18, 106, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#263649",
+      "rgba": "rgba(38, 54, 73, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#42e8e0",
+      "rgba": "rgba(66, 232, 224, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#114658",
+      "rgba": "rgba(17, 70, 88, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#031014",
+      "rgba": "rgba(3, 16, 20, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#ffedb1",
+      "rgba": "rgba(255, 237, 177, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#ffd650",
+      "rgba": "rgba(255, 214, 80, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#fde187",
+      "rgba": "rgba(253, 225, 135, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e5bd37",
+      "rgba": "rgba(229, 189, 55, 1.00)"
+    },
+    {
+      "name": "Ellipse 8",
+      "hex": "#d9d9d9",
+      "rgba": "rgba(217, 217, 217, 1.00)"
+    },
+    {
+      "name": "Rectangle 5",
+      "hex": "#f5f7f8",
+      "rgba": "rgba(245, 247, 248, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e1e9ed",
+      "rgba": "rgba(225, 233, 237, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#ecf1f4",
+      "rgba": "rgba(236, 241, 244, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#cfdbe1",
+      "rgba": "rgba(207, 219, 225, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#1fb6cd",
+      "rgba": "rgba(31, 182, 205, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#1792a3",
+      "rgba": "rgba(23, 146, 163, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#d1dce1",
+      "rgba": "rgba(209, 220, 225, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#50504f",
+      "rgba": "rgba(80, 80, 79, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#4a4a49",
+      "rgba": "rgba(74, 74, 73, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#4f4d4c",
+      "rgba": "rgba(79, 77, 76, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#141414",
+      "rgba": "rgba(20, 20, 20, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#1a1a1a",
+      "rgba": "rgba(26, 26, 26, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#1f1f1f",
+      "rgba": "rgba(31, 31, 31, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#eef0f1",
+      "rgba": "rgba(238, 240, 241, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#afb0ae",
+      "rgba": "rgba(175, 176, 174, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#bab8b8",
+      "rgba": "rgba(186, 184, 184, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#3a3a3a",
+      "rgba": "rgba(58, 58, 58, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#acabab",
+      "rgba": "rgba(172, 171, 171, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#cbcac9",
+      "rgba": "rgba(203, 202, 201, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e3609e",
+      "rgba": "rgba(227, 96, 158, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#bcc9d0",
+      "rgba": "rgba(188, 201, 208, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e677ab",
+      "rgba": "rgba(230, 119, 171, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e95c87",
+      "rgba": "rgba(233, 92, 135, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e269a2",
+      "rgba": "rgba(226, 105, 162, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e76ca3",
+      "rgba": "rgba(231, 108, 163, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e4ecf0",
+      "rgba": "rgba(228, 236, 240, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#bfc7ca",
+      "rgba": "rgba(191, 199, 202, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e1d0c6",
+      "rgba": "rgba(225, 208, 198, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#fff8f5",
+      "rgba": "rgba(255, 248, 245, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#59595a",
+      "rgba": "rgba(89, 89, 90, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#1c1c1c",
+      "rgba": "rgba(28, 28, 28, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#a6a5a6",
+      "rgba": "rgba(166, 165, 166, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#adacac",
+      "rgba": "rgba(173, 172, 172, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#b0b0af",
+      "rgba": "rgba(176, 176, 175, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#b7b5b5",
+      "rgba": "rgba(183, 181, 181, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#b8b8b8",
+      "rgba": "rgba(184, 184, 184, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#bebdbd",
+      "rgba": "rgba(190, 189, 189, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#c4c3c3",
+      "rgba": "rgba(196, 195, 195, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#c8c8c8",
+      "rgba": "rgba(200, 200, 200, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#cccaca",
+      "rgba": "rgba(204, 202, 202, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#cfcecd",
+      "rgba": "rgba(207, 206, 205, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#d4d3d3",
+      "rgba": "rgba(212, 211, 211, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#d8d9d8",
+      "rgba": "rgba(216, 217, 216, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#dcdcdc",
+      "rgba": "rgba(220, 220, 220, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e0dfde",
+      "rgba": "rgba(224, 223, 222, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e3e2e2",
+      "rgba": "rgba(227, 226, 226, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#fcfafa",
+      "rgba": "rgba(252, 250, 250, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#f5f3f4",
+      "rgba": "rgba(245, 243, 244, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#f1f0f0",
+      "rgba": "rgba(241, 240, 240, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#eceded",
+      "rgba": "rgba(236, 237, 237, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e8e8e9",
+      "rgba": "rgba(232, 232, 233, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#0f0f0f",
+      "rgba": "rgba(15, 15, 15, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#beea57",
+      "rgba": "rgba(190, 234, 87, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#facaaf",
+      "rgba": "rgba(250, 202, 175, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#fbd8c4",
+      "rgba": "rgba(251, 216, 196, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#fbd2bb",
+      "rgba": "rgba(251, 210, 187, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#fbd8c5",
+      "rgba": "rgba(251, 216, 197, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#22556b",
+      "rgba": "rgba(34, 85, 107, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#092a38",
+      "rgba": "rgba(9, 42, 56, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#6ed1b1",
+      "rgba": "rgba(110, 209, 177, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#2eb388",
+      "rgba": "rgba(46, 179, 136, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#cff773",
+      "rgba": "rgba(207, 247, 115, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#a7d146",
+      "rgba": "rgba(167, 209, 70, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#ffe385",
+      "rgba": "rgba(255, 227, 133, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#dfbb43",
+      "rgba": "rgba(223, 187, 67, 1.00)"
+    },
+    {
+      "name": "Ellipse 14",
+      "hex": "#185862",
+      "rgba": "rgba(24, 88, 98, 1.00)"
+    },
+    {
+      "name": "Frame 2142",
+      "hex": "#fafafa",
+      "rgba": "rgba(250, 250, 250, 1.00)"
+    },
+    {
+      "name": "Ellipse 21",
+      "hex": "#c7c7c7",
+      "rgba": "rgba(199, 199, 199, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#ffd10c",
+      "rgba": "rgba(255, 209, 12, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e4e8eb",
+      "rgba": "rgba(228, 232, 235, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#fdddc8",
+      "rgba": "rgba(253, 221, 200, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#cf8f5b",
+      "rgba": "rgba(207, 143, 91, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#7d4a41",
+      "rgba": "rgba(125, 74, 65, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#d9c8c5",
+      "rgba": "rgba(217, 200, 197, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#301d19",
+      "rgba": "rgba(48, 29, 25, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#363e4f",
+      "rgba": "rgba(54, 62, 79, 1.00)"
+    },
+    {
+      "name": "82%",
+      "hex": "#9da9af",
+      "rgba": "rgba(157, 169, 175, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#afaba7",
+      "rgba": "rgba(175, 171, 167, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#c4c3c2",
+      "rgba": "rgba(196, 195, 194, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#dfe1e5",
+      "rgba": "rgba(223, 225, 229, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#bababa",
+      "rgba": "rgba(186, 186, 186, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#e2e7ea",
+      "rgba": "rgba(226, 231, 234, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#bcb9b7",
+      "rgba": "rgba(188, 185, 183, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#f5fdff",
+      "rgba": "rgba(245, 253, 255, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#1d2035",
+      "rgba": "rgba(29, 32, 53, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#ffbdbd",
+      "rgba": "rgba(255, 189, 189, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#b1bdc3",
+      "rgba": "rgba(177, 189, 195, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#2d2f4f",
+      "rgba": "rgba(45, 47, 79, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#b25d10",
+      "rgba": "rgba(178, 93, 16, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#6e7277",
+      "rgba": "rgba(110, 114, 119, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#9297a5",
+      "rgba": "rgba(146, 151, 165, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#adb1bc",
+      "rgba": "rgba(173, 177, 188, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#45496d",
+      "rgba": "rgba(69, 73, 109, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#c6c6c6",
+      "rgba": "rgba(198, 198, 198, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#efefef",
+      "rgba": "rgba(239, 239, 239, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#b2b1b1",
+      "rgba": "rgba(178, 177, 177, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#827f7f",
+      "rgba": "rgba(130, 127, 127, 1.00)"
+    },
+    {
+      "name": "Vector",
+      "hex": "#eaa2a2",
+      "rgba": "rgba(234, 162, 162, 1.00)"
+    }
+  ]
 }

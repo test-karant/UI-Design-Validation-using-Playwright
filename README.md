@@ -60,28 +60,42 @@ Only Chromium is needed. The test config targets a 1440 × 1200 viewport to matc
 
 ---
 
-## 5. Step 4 — (Optional) Fetch Figma design tokens
+## 5. Step 4 — Environment Setup & Figma Tokens
 
-> **Requirement:** Use the Figma API to fetch fonts, colors and layout details from the design file.
-> **Implementation:** A one-time script calls `GET /v1/files/JHx2EM4RWOzKBlexFxA9Xe` and saves all typography and color tokens to `tests/data/figma-design-tokens.json`.
+> **Requirement:** Use the Figma API to fetch fonts, colors, baseline images, and layout details from the design file.
 
-If you have a Figma personal access token, run this once before the tests:
+### Environment Setup (`.env`)
 
-```bash
-# Windows PowerShell
-$env:FIGMA_TOKEN = "figd_your_token_here"
-npm run fetch-figma
+1. Copy the sample environment file to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Open `.env` and add your Figma Personal Access Token:
+   ```env
+   FIGMA_TOKEN=your_figma_personal_access_token_here
+   FIGMA_FILE_KEY=JHx2EM4RWOzKBlexFxA9Xe
+   ```
 
-# macOS / Linux
-FIGMA_TOKEN=figd_your_token_here npm run fetch-figma
-```
-
-How to get a Figma token:
+#### How to get a Figma token:
 1. Log in to Figma → click your avatar → **Settings**
 2. Scroll to **Personal access tokens** → click **Generate new token**
-3. Copy the token and use it above
+3. Copy the token and paste it into `.env`
 
-If you skip this step, the tests still run. Typography tests will log the live values and assert that font-size is greater than zero, but they will not compare against Figma design values.
+---
+
+### Fetch Design Tokens & Download Official Figma Baselines
+
+Once `.env` is configured:
+
+```bash
+# Fetch Figma typography and color design tokens
+npm run fetch-figma
+
+# (Optional) Download official 1x Figma baseline PNG images directly from Figma REST API
+npx tsx tests/scripts/download-figma-baselines.ts
+```
+
+If you skip this step, the tests still run using local design tokens and baselines.
 
 ---
 
@@ -130,17 +144,30 @@ npx playwright test --grep "CTA"
 
 ## 7. View the test report
 
+### A. Custom UI & Design Validation HTML Report (Requirement Formatted)
+
+```bash
+npm run report:ui
+```
+
+This generates `reports/ui-design-validation-report.html`, a dedicated HTML report structured in the **exact order required by the assignment specification**:
+1. **Section-wise Comparison**: Side-by-side Baseline PNG, Actual Live Screenshot, and Highlighted Pixelmatch Diff PNG for all sections.
+2. **Summary Table**: Section-by-section match/mismatch status and layout notes.
+3. **Typography Comparison**: Figma design tokens vs actual live UI font size, font weight, and color.
+4. **Semantic Tag Comparison**: H1 → H2 → H3 heading hierarchy verification.
+5. **Observations**: Dynamic layout handling, sticky header top-cropping, accordion handling, and limitations.
+
+> **How to open:** Open [reports/ui-design-validation-report.html](file:///c:/YT/UI-Design-Validation-using-Playwright/reports/ui-design-validation-report.html) directly in any web browser, or run `start reports/ui-design-validation-report.html` (Windows) / `open reports/ui-design-validation-report.html` (macOS).
+
+---
+
+### B. Standard Playwright HTML Report
+
 ```bash
 npm run report
 ```
 
-This opens the Playwright HTML report in your browser. The report shows:
-- Pass / fail status per test
-- Console logs with computed style values and diff percentages
-- Screenshots on failure
-- Trace files for debugging failed tests
-
-The JSON section report (visual diff results + layout check results) is saved to `reports/section-report.json`.
+Opens the standard interactive Playwright HTML report in your browser showing test execution traces, console logs, and failure screenshots.
 
 ---
 
@@ -312,6 +339,7 @@ After running the tests you will find:
 | `screenshots/baseline/*.png` | Figma design exports — **never modified by the tests** |
 | `screenshots/actual/*.png` | Live site captures from the latest test run |
 | `screenshots/diff/*.png` | Pixel-diff images — red pixels show where the live site differs from the design |
+| `reports/ui-design-validation-report.html` | Custom UI & Design Validation HTML Report — open directly in browser or via `npm run report:ui` |
 | `reports/section-report.json` | JSON: per-section visual diff % and layout check results |
 | `reports/playwright-html/` | Playwright HTML report — open with `npm run report` |
 
@@ -321,3 +349,15 @@ After running the tests you will find:
 - **Different pixels** — highlighted in **red**
 - A diff percentage of 0% means the live site is pixel-perfect against the Figma baseline
 - The test fails when the diff exceeds **5%** (configurable via `DIFF_THRESHOLD` in `landing-page.spec.ts`)
+
+---
+
+## 13. QA Audit & Design Observations
+
+For a full breakdown of design bugs, accessibility defects, and technical framework workarounds, see [BUGS_FOUND.md](file:///c:/YT/UI-Design-Validation-using-Playwright/BUGS_FOUND.md).
+
+### Highlights:
+1. **Figma Header Overlay Frame Bug**: In Figma, the header frame is `61px` high and overlaid on top of the Hero section. Capturing the live `<header>` DOM element (`160px` tall) caused aspect ratio distortion. Handled via specialized top-clipping logic in `VisualComparator.captureSection('Header')`.
+2. **Missing Semantic H2 Tag**: The title in `<section class="benefits-hiring">` was built using a `<p class="title">` / `<div>` tag instead of an `<h2>` heading tag, breaking WCAG screen reader hierarchy.
+3. **Header Height & Spacing Drift**: Live header renders at `160px` height vs. Figma baseline target of `61px`.
+

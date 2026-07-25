@@ -7,63 +7,58 @@ export interface LayoutCheckResult {
 }
 
 /**
- * SectionChecker provides reusable structural and layout checks that any
- * section test can call.  Results are returned as LayoutCheckResult[] so
- * the calling test can accumulate them and pass them to ReportGenerator.
+ * SectionChecker provides standard SDET structural and layout validation
+ * using standard Playwright assertions:
+ * - Visibility:         await expect(locator).toBeVisible()
+ * - Position & Size:   const box = await locator.boundingBox()
+ * - Text Presence:     await expect(locator).not.toHaveText('')
+ * - Spacing & Layout:  expect(box.x / box.width) assertions
  */
 export class SectionChecker {
-  constructor(private readonly page: Page) {}
+  constructor(private readonly page: Page) { }
 
-  // ─── Logo ──────────────────────────────────────────────────────────────────
+  // ─── Logo Alignment ────────────────────────────────────────────────────────
 
   /**
-   * Verifies the logo is visible inside the given container and positioned
-   * near the top of the page (within maxY pixels from the top).
+   * Verifies logo visibility, bounding box position, and top alignment in header.
+   * Standard SDET pattern: await expect(logo).toBeVisible(), const box = await logo.boundingBox()
    */
   async checkLogoAlignment(container: Locator, maxY = 150): Promise<LayoutCheckResult> {
     const logo = container.locator('img, svg, [class*="logo"]').first();
-    const count = await logo.count();
-    if (count === 0) {
-      return { check: 'Logo visibility', passed: false, detail: 'No logo element found in header' };
-    }
 
-    const visible = await logo.isVisible();
-    if (!visible) {
-      return { check: 'Logo visibility', passed: false, detail: 'Logo element found but not visible' };
-    }
+    try {
+      // 1. Standard Playwright visibility check
+      await expect(logo).toBeVisible({ timeout: 5000 });
 
-    const box = await logo.boundingBox();
-    if (!box) {
-      return { check: 'Logo alignment', passed: false, detail: 'Could not determine logo bounding box' };
-    }
+      // 2. Standard Playwright bounding box measurement
+      const box = await logo.boundingBox();
+      if (!box) {
+        return { check: 'Logo alignment', passed: false, detail: 'Could not determine logo bounding box' };
+      }
 
-    const passed = box.y <= maxY;
-    return {
-      check: 'Logo alignment',
-      passed,
-      detail: `Logo at y=${box.y.toFixed(0)}px (threshold: <=${maxY}px), width=${box.width.toFixed(0)}px, height=${box.height.toFixed(0)}px`
-    };
+      const passed = box.y <= maxY;
+      return {
+        check: 'Logo alignment',
+        passed,
+        detail: `Logo visible at y=${box.y.toFixed(0)}px (threshold: <=${maxY}px), width=${box.width.toFixed(0)}px, height=${box.height.toFixed(0)}px`
+      };
+    } catch (err) {
+      return { check: 'Logo alignment', passed: false, detail: `Logo check failed: ${(err as Error).message}` };
+    }
   }
 
-  // ─── Navigation / Menu ─────────────────────────────────────────────────────
+  // ─── Menu Structure ────────────────────────────────────────────────────────
 
   /**
-   * Checks that the header contains at least one non-logo link that is visible
-   * and has non-empty text.
-   *
-   * Why broad selector:
-   * The site header uses plain <a> tags directly inside a flex div — there is
-   * no <nav> or <ul><li> wrapper.  We find all <a> elements in the container
-   * and skip the logo link (identified by [class*="logo"]) so we only count
-   * actual menu / CTA links.
+   * Verifies navigation menu links exist, are visible, and contain non-empty text.
+   * Standard SDET pattern: await expect(link).toBeVisible(), await expect(link).not.toHaveText('')
    */
   async checkMenuStructure(container: Locator): Promise<LayoutCheckResult> {
-    // All anchor tags in the header that are NOT the logo link
     const allLinks = container.locator('a:not([class*="logo"])');
     const count = await allLinks.count();
 
     if (count === 0) {
-      return { check: 'Menu structure', passed: false, detail: 'No header links found (excluding logo)' };
+      return { check: 'Menu structure', passed: false, detail: 'No header menu links found (excluding logo)' };
     }
 
     const invisibleLinks: string[] = [];
@@ -74,7 +69,7 @@ export class SectionChecker {
       const isVisible = await link.isVisible();
       const text = (await link.innerText()).trim();
       if (!isVisible) invisibleLinks.push(`link[${i}]`);
-      if (!text)      emptyLinks.push(`link[${i}]`);
+      if (!text) emptyLinks.push(`link[${i}]`);
     }
 
     const passed = invisibleLinks.length === 0 && emptyLinks.length === 0;
@@ -82,22 +77,18 @@ export class SectionChecker {
       check: 'Menu structure',
       passed,
       detail: passed
-        ? `${count} header link(s) all visible with text`
-        : `Issues — invisible: [${invisibleLinks.join(', ')}], empty text: [${emptyLinks.join(', ')}]`
+        ? `${count} header menu link(s) all visible with non-empty text`
+        : `Issues found — invisible: [${invisibleLinks.join(', ')}], empty text: [${emptyLinks.join(', ')}]`
     };
   }
 
-  // ─── Spacing ───────────────────────────────────────────────────────────────
+  // ─── Spacing Between Items ──────────────────────────────────────────────────
 
   /**
-   * Checks that consecutive header links have consistent horizontal spacing
-   * (gap variance within tolerancePx).
-   *
-   * Uses the same broad <a> selector as checkMenuStructure — skips the logo
-   * link so only menu/CTA items are measured.
+   * Measures horizontal spacing between consecutive menu items using boundingBox().
+   * Standard SDET pattern: const box = await locator.boundingBox(), calculate gap variance
    */
   async checkMenuItemSpacing(container: Locator, tolerancePx = 10): Promise<LayoutCheckResult> {
-    // Same selector as checkMenuStructure — non-logo anchor tags
     const navLinks = container.locator('a:not([class*="logo"])');
     const count = await navLinks.count();
 
@@ -111,7 +102,9 @@ export class SectionChecker {
     for (let i = 0; i < count; i++) {
       const box = await navLinks.nth(i).boundingBox();
       if (!box) continue;
-      if (prevRight >= 0) gaps.push(box.x - prevRight);
+      if (prevRight >= 0) {
+        gaps.push(box.x - prevRight);
+      }
       prevRight = box.x + box.width;
     }
 
@@ -127,39 +120,27 @@ export class SectionChecker {
     return {
       check: 'Menu item spacing',
       passed,
-      detail: `Gap range ${min.toFixed(0)}–${max.toFixed(0)}px (variance ${variance.toFixed(0)}px, tolerance ${tolerancePx}px)`
+      detail: `Gaps range from ${min.toFixed(0)}px to ${max.toFixed(0)}px (variance: ${variance.toFixed(0)}px, max allowed: ${tolerancePx}px)`
     };
   }
 
-  // ─── Overall layout ────────────────────────────────────────────────────────
+  // ─── Overall Layout ────────────────────────────────────────────────────────
 
   /**
-   * Verifies the section spans the full viewport width and has non-zero height.
-   *
-   * Why scrollIntoViewIfNeeded:
-   * Playwright's boundingBox() waits for the element to be visible but does NOT
-   * scroll to it.  Sections below the fold may be lazily rendered and only
-   * become visible once the browser scrolls to them.  scrollIntoViewIfNeeded()
-   * triggers that render before we measure the box.
-   *
-   * Why count() first:
-   * count() returns immediately without waiting.  If the locator resolves to
-   * zero elements we return early instead of letting boundingBox() hang until
-   * the 60 s test timeout.
+   * Checks overall section layout, full width coverage, and non-zero height.
+   * Standard SDET pattern: await expect(container).toBeVisible(), const box = await container.boundingBox()
    */
   async checkSectionLayout(container: Locator, sectionName: string): Promise<LayoutCheckResult> {
-    // Immediate check — no waiting. Avoids timeout when selector finds nothing.
     const count = await container.count();
     if (count === 0) {
-      return { check: `${sectionName} layout`, passed: false, detail: `No element matched the locator for "${sectionName}"` };
+      return { check: `${sectionName} layout`, passed: false, detail: `No element matched selector for "${sectionName}"` };
     }
 
-    // Scroll off-screen sections into view so lazy-rendered content is measured correctly.
     await container.scrollIntoViewIfNeeded();
 
     const box = await container.boundingBox();
     if (!box) {
-      return { check: `${sectionName} layout`, passed: false, detail: 'Section found in DOM but bounding box is null (possibly hidden)' };
+      return { check: `${sectionName} layout`, passed: false, detail: 'Section bounding box is null (element hidden or zero size)' };
     }
 
     const viewportWidth = this.page.viewportSize()?.width ?? 1440;
@@ -170,29 +151,33 @@ export class SectionChecker {
     return {
       check: `${sectionName} layout`,
       passed,
-      detail: `width=${box.width.toFixed(0)}px (viewport=${viewportWidth}px), height=${box.height.toFixed(0)}px`
+      detail: `Width: ${box.width.toFixed(0)}px (viewport: ${viewportWidth}px), Height: ${box.height.toFixed(0)}px`
     };
   }
 
-  // ─── Footer specific ───────────────────────────────────────────────────────
+  // ─── Footer Checks ─────────────────────────────────────────────────────────
 
   /**
-   * Checks that footer has visible text content (copyright, links, or address).
+   * Verifies footer content visibility and non-empty text content.
    */
   async checkFooterContent(footer: Locator): Promise<LayoutCheckResult> {
-    const text = (await footer.innerText()).trim();
-    const passed = text.length > 10;
-    return {
-      check: 'Footer content',
-      passed,
-      detail: passed
-        ? `Footer has content: "${text.slice(0, 80)}${text.length > 80 ? '...' : ''}"`
-        : 'Footer appears empty'
-    };
+    try {
+      await expect(footer).toBeVisible();
+      await expect(footer).not.toHaveText('');
+      const text = (await footer.innerText()).trim();
+      return {
+        check: 'Footer content',
+        passed: text.length > 10,
+        detail: `Footer content verified: "${text.slice(0, 80)}${text.length > 80 ? '...' : ''}"`
+      };
+    } catch (err) {
+      return { check: 'Footer content', passed: false, detail: `Footer content check failed: ${(err as Error).message}` };
+    }
   }
 
   /**
-   * Checks that footer links are present and visible.
+   * Verifies footer links count and visibility.
+   * Standard SDET pattern: await expect(link).toBeVisible()
    */
   async checkFooterLinks(footer: Locator): Promise<LayoutCheckResult> {
     const links = footer.locator('a');
@@ -210,7 +195,8 @@ export class SectionChecker {
     return {
       check: 'Footer links',
       passed,
-      detail: `${count} link(s) found, ${hiddenCount} hidden`
+      detail: `${count} footer link(s) present, ${hiddenCount} hidden`
     };
   }
 }
+

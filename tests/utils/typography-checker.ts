@@ -1,5 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { FigmaDesignTokens } from './figma-client';
+import { TypographyHelper } from './typography-helper';
 
 export interface TypographyCheckResult {
   element: string;     // e.g. "H2", "Paragraph", "Button"
@@ -13,41 +14,14 @@ export interface TypographyCheckResult {
 }
 
 /**
- * TypographyChecker reads font properties from live page elements and
- * optionally compares them with Figma design tokens.
- *
- * How it works:
- * 1. It uses window.getComputedStyle() — a standard browser API — to read the
- *    final rendered font-size, font-weight and color of an element.
- *    "Computed" means all CSS inheritance, overrides and variables are resolved.
- * 2. If Figma tokens have been fetched (via fetch-figma-tokens.ts), it compares
- *    the design intent against what the browser actually renders.
- * 3. If no tokens exist yet, it records the live values for manual review and
- *    still passes the test (font-size > 0 is the minimum assertion).
- *
- * Figma token comparison:
- * The Figma file stores each text node with its style properties. When fetched,
- * we save them to tests/data/figma-design-tokens.json. This checker searches
- * that file for a token whose name matches the element label (e.g. "H2").
+ * TypographyChecker reads typography properties using TypographyHelper.getTypography(locator)
+ * and compares them with pre-fetched Figma design tokens.
  */
 export class TypographyChecker {
-  constructor(private readonly page: Page) {}
+  private readonly typographyHelper: TypographyHelper;
 
-  /**
-   * Reads font-size, font-weight and color from one element using
-   * window.getComputedStyle() — the same values the browser uses to render it.
-   * Returns null if the element does not exist in the container.
-   */
-  private async getComputedStyle(locator: Locator): Promise<{ fontSize: string; fontWeight: string; color: string } | null> {
-    if ((await locator.count()) === 0) return null;
-    return locator.evaluate((el) => {
-      const style = window.getComputedStyle(el);
-      return {
-        fontSize: style.fontSize,
-        fontWeight: style.fontWeight,
-        color: style.color
-      };
-    });
+  constructor(private readonly page: Page) {
+    this.typographyHelper = new TypographyHelper(page);
   }
 
   /**
@@ -65,12 +39,10 @@ export class TypographyChecker {
     figmaTokens: FigmaDesignTokens | null
   ): Promise<TypographyCheckResult | null> {
     const el = container.locator(selector).first();
-    if ((await el.count()) === 0) return null;
-
-    const computed = await this.getComputedStyle(el);
+    const computed = await this.typographyHelper.getTypography(el);
     if (!computed) return null;
 
-    const text = (await el.innerText().catch(() => '')).trim().slice(0, 60);
+    const text = computed.text.slice(0, 60);
 
     // Search Figma tokens for a match by the first word of the label (e.g. "H2" from "H2 Heading")
     const keyword = label.toLowerCase().split(' ')[0];
@@ -86,7 +58,7 @@ export class TypographyChecker {
         color: computed.color,
         text,
         figmaExpected: 'No Figma token — run fetch-figma-tokens.ts to enable design comparison',
-        matched: true, // no data to fail against; font-size > 0 is checked by the test
+        matched: true,
         note: 'Live value recorded. Fetch Figma tokens to enable design-vs-actual comparison.'
       };
     }
@@ -114,7 +86,6 @@ export class TypographyChecker {
   /**
    * Runs typography checks for all common text element types found in a section:
    * H1, H2, H3, first paragraph, and first button.
-   * Only returns results for elements that actually exist in the section.
    */
   async checkSection(container: Locator, figmaTokens: FigmaDesignTokens | null): Promise<TypographyCheckResult[]> {
     const elements = [
@@ -128,8 +99,9 @@ export class TypographyChecker {
     const results: TypographyCheckResult[] = [];
     for (const { selector, label } of elements) {
       const result = await this.checkElement(container, selector, label, figmaTokens);
-      if (result) results.push(result); // skip elements not present in this section
+      if (result) results.push(result);
     }
     return results;
   }
 }
+
