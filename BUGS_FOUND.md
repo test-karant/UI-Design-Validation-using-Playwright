@@ -33,6 +33,16 @@ This document details all **design bugs, accessibility/semantic flaws, layout di
 * **Location**: Section `The Benefits of hiring from Fractional AI Consultant`
 * **Defect**: Live section title renders at `42px` font size, whereas Figma design token targets `45px` (`Mona Sans`, 700 weight, `45px`).
 
+### 🚨 Bug #5: Sticky/Fixed Header Overlaying Content Section Screenshots
+* **Observation**: The live website header (`.faic-header`) uses CSS `position: sticky` / `position: fixed` to remain pinned at the top of the browser viewport during scrolling.
+* **Impact**:
+  - When scrolling to lower sections (`CTA`, `FAQ`, `Cost Comparison`, `Why Choose`, etc.), standard viewport screenshots captured the sticky header overlaying the top portion of the section content.
+  - In Figma, baseline design exports for content sections do **NOT** include the sticky header overlay.
+  - This caused visual regression tests across sections to fail with high pixel mismatch percentages due to the header bar overlaying content images.
+* **QA Framework Handling**:
+  - Implemented automatic sticky header hiding (`display: none !important` / `visibility: hidden`) in `VisualComparator.captureSection()` prior to capturing content section screenshots.
+  - Used Playwright's native `targetLocator.screenshot()` to isolate section DOM elements cleanly without header overlays, ensuring actual screenshots match the clean Figma baseline exports.
+
 ---
 
 ## 3. Summary Matrix
@@ -43,3 +53,4 @@ This document details all **design bugs, accessibility/semantic flaws, layout di
 | **DEF-02** | Benefits | Semantic / Accessibility | Open Defect | Missing semantic `<h2>` tag on section title. |
 | **DEF-03** | Header | Layout & Spacing | Open Defect | Live header height (`160px`) differs from Figma baseline (`61px`). |
 | **DEF-04** | Benefits | Typography | Open Defect | Live H2 title font size (`42px`) vs Figma token (`45px`). |
+| **BUG-05** | All Sections | Fixed Layout / Visual | Handled in Framework | Sticky header overlay on section captures. Handled via `VisualComparator` DOM isolation. |

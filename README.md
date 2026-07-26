@@ -360,4 +360,5 @@ For a full breakdown of design bugs, accessibility defects, and technical framew
 1. **Figma Header Overlay Frame Bug**: In Figma, the header frame is `61px` high and overlaid on top of the Hero section. Capturing the live `<header>` DOM element (`160px` tall) caused aspect ratio distortion. Handled via specialized top-clipping logic in `VisualComparator.captureSection('Header')`.
 2. **Missing Semantic H2 Tag**: The title in `<section class="benefits-hiring">` was built using a `<p class="title">` / `<div>` tag instead of an `<h2>` heading tag, breaking WCAG screen reader hierarchy.
 3. **Header Height & Spacing Drift**: Live header renders at `160px` height vs. Figma baseline target of `61px`.
+4. **Sticky Header Overlay on Content Sections**: Live `.faic-header` uses `position: fixed` / `sticky`, overlaying content section screenshots during scroll. Handled via `VisualComparator` DOM isolation so section actual captures match clean Figma design exports without header overlays. For full audit details, see [BUGS_FOUND.md](file:///c:/YT/UI-Design-Validation-using-Playwright/BUGS_FOUND.md).
 
