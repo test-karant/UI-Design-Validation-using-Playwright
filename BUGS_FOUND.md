@@ -1,6 +1,37 @@
 # QA Audit Report: Design & Implementation Discrepancies
 
-This document details all **design bugs, accessibility/semantic flaws, layout discrepancies, and technical workarounds** identified during the Playwright UI & Design Validation audit of the site against the reference Figma design (`JHx2EM4RWOzKBlexFxA9Xe`).
+This document details all **design bugs, accessibility/semantic flaws, layout discrepancies, dark/light background workarounds, and technical framework handling** identified during the Playwright UI & Design Validation audit of the site (`https://qapractical1.sitepreviews.dev/`) against the reference Figma design (`JHx2EM4RWOzKBlexFxA9Xe`).
+
+---
+
+## 📌 Executive Summary & Key Visual Regression Findings
+
+### 1. Fixed Viewport Width (1440px) vs. Height Discrepancies
+Even though both the Figma baseline export images and the Playwright test browser viewport are set to a fixed **`1440px` width**, significant height differences exist between Figma design frames and the actual live website DOM elements.
+
+* **Pixelmatch Behavior**: When `pixelmatch` compares a 1440px-wide actual live screenshot against a 1440px-wide baseline export of a different height, it normalizes canvas bounds and highlights all height drift, missing elements, and extra padding in **bright red pixel diffs**.
+* **Example 1 — Frequently Asked Questions (FAQ)**:
+  - *Figma Baseline*: Design frame exported with accordion items **expanded** ($\text{height } 1440 \times 1337\text{px}$).
+  - *Live Website Actual*: Rendered with accordion items **collapsed** by default ($\text{height } 1440 \times 600\text{px}$).
+  - *Diff Result*: `pixelmatch` flags the bottom 737px region containing the expanded answers in bright red diff.
+* **Example 2 — Header Section**:
+  - *Figma Baseline*: Frame exported at $\text{height } 1440 \times 61\text{px}$.
+  - *Live Website Actual*: Live header container renders at $\text{height } 1440 \times 160\text{px}$ due to large top/bottom padding and logo scaling.
+  - *Diff Result*: `pixelmatch` highlights the 99px vertical padding drift in bright red diff.
+
+---
+
+### 2. Figma Dark Theme Baseline vs. Live Light Theme Background Discrepancy
+A key visual workaround identified during asset fetching from Figma is that certain Figma design frames export with a **dark theme background** (e.g. `#0c374a` or dark overlay canvas), while the live website implementation renders a **light/white background** (`#ffffff`).
+
+* **Example 1 — Footer Section**:
+  - *Figma Baseline*: Design frame exported with a **dark blue background** (`#0c374a`).
+  - *Live Website Actual*: Live site renders a **pure white background** (`#ffffff`) with dark body text.
+  - *Diff Result*: `pixelmatch` flags the entire background area in bright red (91.46% diff) due to total color inversion between `#0c374a` dark and `#ffffff` light.
+* **Example 2 — At Fractional AI Consultant, Accessible & Affordable Section**:
+  - *Figma Baseline*: Exported frame contains a dark mode canvas wrapper surrounding the light card container.
+  - *Live Website Actual*: Live site renders the section on a clean white page canvas (`#ffffff`).
+  - *QA Framework Handling*: The visual comparator preserves baseline integrity, captures the live light background screenshot cleanly, and logs the background theme mismatch in `reports/ui-design-validation-report.html`.
 
 ---
 
