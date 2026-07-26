@@ -134,11 +134,11 @@ async function generateReport() {
       <h2>1. Section-wise Comparison</h2>
       <p>Per-section comparison displaying Reference Figma Baseline, Live Captured UI, and Highlighted Pixelmatch Diff.</p>
       ${sections
-        .map(
-          (sec) => {
-            const actualFile = findMatchingFile(sec, actualFiles);
-            const diffFile = findMatchingFile(sec, diffFiles);
-            return `
+      .map(
+        (sec) => {
+          const actualFile = findMatchingFile(sec, actualFiles);
+          const diffFile = findMatchingFile(sec, diffFiles);
+          return `
         <div style="margin-top: 25px; border-top: 1px dashed var(--border); padding-top: 15px;">
           <h3>📌 Section: ${sec}</h3>
           <div class="comparison-grid">
@@ -157,9 +157,9 @@ async function generateReport() {
           </div>
         </div>
       `;
-          }
-        )
-        .join('')}
+        }
+      )
+      .join('')}
     </div>
 
     <!-- 2. Summary Table -->
@@ -175,16 +175,16 @@ async function generateReport() {
         </thead>
         <tbody>
           ${summaryRows
-            .map(
-              (r) => `
+      .map(
+        (r) => `
             <tr>
               <td><strong>${r.section}</strong></td>
               <td><span class="badge badge-fail">${r.result}</span></td>
               <td>${r.note}</td>
             </tr>
           `
-            )
-            .join('')}
+      )
+      .join('')}
         </tbody>
       </table>
     </div>
@@ -203,8 +203,8 @@ async function generateReport() {
         </thead>
         <tbody>
           ${typographyRows
-            .map(
-              (r) => `
+      .map(
+        (r) => `
             <tr>
               <td><strong>${r.element}</strong></td>
               <td>${r.design}</td>
@@ -212,8 +212,8 @@ async function generateReport() {
               <td style="text-align: center; font-size: 1.2em;">${r.result}</td>
             </tr>
           `
-            )
-            .join('')}
+      )
+      .join('')}
         </tbody>
       </table>
     </div>
@@ -232,8 +232,8 @@ async function generateReport() {
         </thead>
         <tbody>
           ${semanticRows
-            .map(
-              (r) => `
+      .map(
+        (r) => `
             <tr>
               <td><strong>${r.section}</strong></td>
               <td>${r.design}</td>
@@ -241,8 +241,8 @@ async function generateReport() {
               <td style="text-align: center; font-size: 1.2em;">${r.result}</td>
             </tr>
           `
-            )
-            .join('')}
+      )
+      .join('')}
         </tbody>
       </table>
     </div>
