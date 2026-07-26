@@ -266,9 +266,73 @@ async function generateReport() {
 </body>
 </html>`;
 
+  // Write standard HTML report (relative image paths for git repo)
   const reportPath = path.join(reportsDir, 'ui-design-validation-report.html');
   await writeFile(reportPath, html, 'utf-8');
+
+  // Build Self-Contained Standalone HTML report (Base64 embedded images for single-file email attachments)
+  async function fileToBase64(filePath: string): Promise<string> {
+    try {
+      const buf = await readFile(filePath);
+      return `data:image/png;base64,${buf.toString('base64')}`;
+    } catch {
+      return '';
+    }
+  }
+
+  const standaloneSections = await Promise.all(
+    sections.map(async (sec) => {
+      const actualFile = findMatchingFile(sec, actualFiles);
+      const diffFile = findMatchingFile(sec, diffFiles);
+
+      const bPath = path.join(baselineDir, `${sec}.png`);
+      const aPath = path.join(actualDir, actualFile);
+      const dPath = path.join(diffDir, diffFile);
+
+      const bBase64 = (await fileToBase64(bPath)) || "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22150%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23111%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23888%22 text-anchor=%22middle%22>Baseline Image</text></svg>";
+      const aBase64 = (await fileToBase64(aPath)) || "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22150%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23111%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23888%22 text-anchor=%22middle%22>Actual Screenshot</text></svg>";
+      const dBase64 = (await fileToBase64(dPath)) || "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22150%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23111%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23888%22 text-anchor=%22middle%22>Diff Image</text></svg>";
+
+      return `
+        <div style="margin-top: 25px; border-top: 1px dashed var(--border); padding-top: 15px;">
+          <h3>📌 Section: ${sec}</h3>
+          <div class="comparison-grid">
+            <div class="img-box">
+              <h4>Figma Baseline Image</h4>
+              <img src="${bBase64}" alt="${sec} baseline"/>
+            </div>
+            <div class="img-box">
+              <h4>Actual Live Screenshot</h4>
+              <img src="${aBase64}" alt="${sec} actual"/>
+            </div>
+            <div class="img-box">
+              <h4>Difference Image (Pixelmatch)</h4>
+              <img src="${dBase64}" alt="${sec} diff"/>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+  );
+
+  const standaloneHtml = html.replace(
+    /<!-- 1\. Section-wise Comparison -->[\s\S]*?<!-- 2\. Summary Table -->/,
+    `<!-- 1. Section-wise Comparison -->
+    <div class="card">
+      <h2>1. Section-wise Comparison</h2>
+      <p>Per-section comparison displaying Reference Figma Baseline, Live Captured UI, and Highlighted Pixelmatch Diff.</p>
+      ${standaloneSections.join('')}
+    </div>
+    <!-- 2. Summary Table -->`
+  );
+
+  const standalonePath = path.join(reportsDir, 'ui-design-validation-standalone-report.html');
+  const rootStandalonePath = path.join(root, 'ui-design-validation-standalone-report.html');
+  await writeFile(standalonePath, standaloneHtml, 'utf-8');
+  await writeFile(rootStandalonePath, standaloneHtml, 'utf-8');
+
   console.log(`✅ UI Design Validation Report generated at: ${reportPath}`);
+  console.log(`✅ Standalone Self-Contained HTML Report generated at: ${standalonePath}`);
 }
 
 generateReport().catch(console.error);
